@@ -28,7 +28,7 @@ const loginController = async (req,res) =>{
   
 // hashPassword compare=======
 
-    const passwordCheck = bcrypt.compare(password,userFind);
+    const passwordCheck = bcrypt.compare(password,userFind.password);
 
     if(!passwordCheck){
         return res.status(400).json({
