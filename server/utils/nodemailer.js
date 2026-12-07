@@ -26,6 +26,6 @@ try {
 } catch (err) {
   console.error("Error while sending mail:", err);
 }
-}
+};
 
 module.exports = {sendMail};

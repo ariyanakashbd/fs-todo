@@ -9,11 +9,13 @@ dbConnect();
 const {registrationController} = require('./controller/registration');
 const {emailVerify} = require('./controller/otpVerification');
 const {loginController} = require('./controller/login');
+const forgotPassword = require('./controller/forgotController');
 
 
 route.post('/registration', registrationController);
 route.post('/email-verify',emailVerify);
 route.post('/login',loginController);
+route.post('/forgot-password/:email',forgotPassword)
 
 
 route.get('/',(req,res) =>{
