@@ -25,7 +25,7 @@ const registrationSchema = new Schema({
     },
     otp:{
         type : String,
-        required : true,
+        default : ""
     },
     isVerify :{
         type : Boolean,

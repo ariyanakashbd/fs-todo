@@ -1,7 +1,8 @@
 const nodemailer = require("nodemailer");
 
+
 const sendMail = async (email,otp,token) =>{
-    const transporter = nodemailer.createTransport({
+  const transporter = nodemailer.createTransport({
   service: "gmail",
   port: 587,
   secure: false, 

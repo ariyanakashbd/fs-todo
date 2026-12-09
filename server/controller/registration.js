@@ -9,7 +9,7 @@ const registrationController = async (req,res) => {
 
     let { fullname, email, password, confirmPassword, terms } = req.body;
     
-    if(!fullname && !email && !password && !terms && !confirmPasword){
+    if(!fullname && !email && !password && !terms && !confirmPassword){
         return res.status(400).json({
             success : false,
             message : 'Please fill the all filed'
@@ -20,11 +20,11 @@ const registrationController = async (req,res) => {
 
     if(!fullname){
         errors.name = 'Please Enter Your Full Name';
-    }
+    };
 
     if(!email){
         errors.email = 'Please Enter Your Email';
-    }
+    };
 
     if(!password){
         errors.password = 'Please Enter Your Password';
@@ -32,11 +32,11 @@ const registrationController = async (req,res) => {
 
     if(!confirmPassword){
         errors.confirmPassword = 'Please Confirm Your Password';
-    }
+    };
 
     if(!terms){
         errors.terms = 'Please Accept The Terms & Conditions';
-    }
+    };
 
     if(Object.keys(errors).length > 0){
         return res.status(400).json({
@@ -113,6 +113,6 @@ const registrationController = async (req,res) => {
         }
     });
 
-}
+};
 
-module.exports = {registrationController}
+module.exports = {registrationController};

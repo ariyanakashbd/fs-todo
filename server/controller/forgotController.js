@@ -15,6 +15,9 @@ const transporter = nodemailer.createTransport({
 const forgotPassword = async (req,res) =>{
     let {email} = req.params;
     
+ 
+    // email = email.trim().toLowerCase();
+
     let existUser = await User.findOne({email : email});
     if(!existUser){
        return res.status(400).json({
