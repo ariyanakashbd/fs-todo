@@ -1,5 +1,6 @@
 const User = require('../models/registartionModel');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 const loginController = async (req,res) =>{
     let {email,password} = req.body;
@@ -18,6 +19,15 @@ const loginController = async (req,res) =>{
     };
 
     const userFind = await User.findOne({email : email});
+
+    const accessToken = jwt.sign({
+             fullname : userFind.fullname,
+             email : userFind.email,
+             isVerify : userFind.isVerify,
+             role : userFind.role
+    },process.env.JWT_SECRET,{
+        expiresIn : "10d"
+    });
     if(!userFind){
         return res.status(400).json({
             success : false,
@@ -40,11 +50,7 @@ const loginController = async (req,res) =>{
     res.status(200).json({
         success : true,
         message : 'You have successfully logged in. Welcome back!',
-        // data :{
-        //      fullname : data.fullname,
-        //      email : data.email,
-        //      isVerify : data.isVerify
-        // }
+       accessToken : accessToken,
     });
 
 };

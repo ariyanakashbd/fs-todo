@@ -30,7 +30,12 @@ const registrationSchema = new Schema({
     isVerify :{
         type : Boolean,
         default : false,
-    }
+    },
+    role:{
+        type : String,
+        enum : ["admin","viewer","editor"],
+        default : "viewer",
+    },
 
 },{
     timestamps:true,
