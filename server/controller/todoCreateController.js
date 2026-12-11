@@ -3,6 +3,9 @@ const Todo = require('../models/todoModel');
 const todoCreate = async (req,res) =>{
     let {task,description,priority,date,checklist,category,owner} = req.body;
 
+    console.log(req.file.path);
+    
+
     if(!task ){
         return res.status(400).json({
             success : false,
@@ -18,7 +21,8 @@ const todoCreate = async (req,res) =>{
         date : date,
         checklist : checklist,
         owner: owner,
-        category : category
+        category : category,
+        image : req.file.path
     })
 
     await todo.save();

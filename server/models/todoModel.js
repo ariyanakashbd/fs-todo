@@ -30,6 +30,7 @@ let todoSchema = new Schema({
         }
     ]
    },
+   image: String,
    category :{
     type : Schema.Types.ObjectId,
     ref : "Category",
@@ -40,7 +41,7 @@ let todoSchema = new Schema({
     ref : "User",
     required : true,
 
-   }
+   },
 
 });
 

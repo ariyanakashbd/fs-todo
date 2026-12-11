@@ -19,6 +19,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.9.1",
     "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
     "nodemailer": "^10.6.1",
     "nodemon": "^3.1.14",
     "otp-generator": "^4.0.1"

@@ -4,7 +4,20 @@ const route = express();
 const cors = require('cors');
 route.use(express.json());
 route.use(cors());
+route.use('/uploads', express.static('uploads'));
 const dbConnect = require('./config/mongodb');
+const multer = require('multer');
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './uploads')
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + "-" + file.originalname);
+  },
+})
+
+const upload = multer({ storage: storage })
 
 const {registrationController} = require('./controller/registration');
 const {emailVerify} = require('./controller/otpVerification');
@@ -24,7 +37,7 @@ route.post('/reset-password/:token',resetPassword);
 route.post('/resend-otp/:email',resetPassword);
 
 //Todo Create API==================================
-route.post('/todo-create', adminMidllware,todoCreate);
+route.post('/todo-create', adminMidllware, upload.single("photo"),todoCreate);
 route.post('/create-category', adminMidllware,createCategoryConterller);
 
 
