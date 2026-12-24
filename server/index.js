@@ -27,6 +27,8 @@ const resetPassword = require('./controller/resetPassword');
 const todoCreate = require('./controller/todoCreateController');
 const adminMidllware = require('./midlleware/adminMidllware');
 const createCategoryConterller = require('./controller/categoryController');
+const allTodoGet = require('./controller/getTodo');
+const todoDelete = require('./controller/todoDelete');
 
 //User API=========================================
 route.post('/registration', registrationController);
@@ -39,6 +41,8 @@ route.post('/resend-otp/:email',resetPassword);
 //Todo Create API==================================
 route.post('/todo-create', adminMidllware, upload.single("photo"),todoCreate);
 route.post('/create-category', adminMidllware,createCategoryConterller);
+route.get('/all-todo',allTodoGet);
+route.delete('/delete-todo/:id',todoDelete);
 
 
 route.get('/',(req,res) =>{
