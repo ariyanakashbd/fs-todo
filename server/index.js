@@ -30,6 +30,7 @@ const createCategoryConterller = require('./controller/categoryController');
 const allTodoGet = require('./controller/getTodo');
 const todoDelete = require('./controller/todoDelete');
 const updateTodo = require('./controller/todoUpdate');
+const allPriority = require('./controller/allPriorityConteroller');
 
 //User API=========================================
 route.post('/registration', registrationController);
@@ -45,6 +46,7 @@ route.post('/create-category', adminMidllware,createCategoryConterller);
 route.get('/all-todo',allTodoGet);
 route.delete('/delete-todo/:id',todoDelete);
 route.post('/update-todo/:id',updateTodo);
+route.get('/all-todo/:priority',allPriority);
 
 
 route.get('/',(req,res) =>{
